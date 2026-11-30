@@ -26,3 +26,46 @@ select
 								'm','X'),
 									'k','X') repla_
 	from employees
+
+
+/*
+3. Dodaj podwyżkę 15% dla każdego pracownika. Uwzględnij również
+dodatek(commission_pct). Posortuj dane po kolumnie z dodaną podwyżką, którą
+zamień na typ danych money
+*/
+
+select
+	last_name,
+	CAST(
+		(salary + (salary * isnull(commission_pct,0))) * 1.15 
+														as money) more_money
+	from employees
+order by more_money
+
+
+/*
+4. Policz ile dni jest zatrudniony każdy pracownik. Wyróżnij odpowiednim komentarzem
+tych, którzy pracują ponad 3000 dni (Wynik na dzień 2024-01-01). Posortuj dane po
+nazwisku.
+*/
+
+select 
+	last_name, 
+	hire_date,
+	datediff(day, hire_date, getdate()) ilosc_dni,
+	CASE
+		WHEN datediff(day, hire_date, getdate()) > 3000 THEN concat('Pracuje ', datediff(day, hire_date, getdate()), ' dni')
+		ELSE '----'
+	END
+	from employees
+
+select 
+	last_name, 
+	hire_date,
+	datediff(day, hire_date, '2024-01-01') ilosc_dni,
+	CASE
+		WHEN datediff(day, hire_date, '2024-01-01') > 3000 THEN concat('Pracuje ', datediff(day, hire_date, '2024-01-01'), ' dni')
+		ELSE '----'
+	END
+	from employees
+
