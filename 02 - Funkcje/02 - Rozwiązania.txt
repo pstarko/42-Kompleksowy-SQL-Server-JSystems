@@ -100,3 +100,18 @@ SELECT
 		ELSE CONCAT('jeszcze ', DATEDIFF(year, '2025-02-02', DATEADD(year, 10, hire_date)), ' lat') 
 	END result
 	from employees
+
+
+/*
+9. Pokaż last name w taki sposób, by ostatnie trzy litery były w odwróconej kolejności.
+Jeśli nazwisko ma mniej niż 3 litery odwróć całe nazwisko
+
+*/
+
+SELECT 
+	last_name,
+	CASE
+		WHEN len(last_name) - 3 < 0 THEN reverse(right(last_name, 3))
+		ELSE CONCAT(substring(last_name, 1, len(last_name) -3 ) , reverse(right(last_name, 3)))
+	END result
+	from employees
