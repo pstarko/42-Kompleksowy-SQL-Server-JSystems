@@ -21,3 +21,27 @@ select
 group by
 	job_id
 order by srednia desc
+
+/*
+3. Wyświetl liczbę IT_PROG zatrudnionych w firmie 
+*/
+
+select
+	count(employee_id)
+	from employees
+where 
+	job_id = 'IT_PROG'
+	
+/*
+4. Znajdź łączne miesięczne wynagrodzenie dla każdego działu. Nie zapomnij o
+dodatkowych zarobkach. W wyniku usuń department z wartością null (11 wierszy)
+*/
+
+select
+	department_id,
+	sum(salary + (salary * isnull(commission_pct,0))) srednia
+	from employees
+where
+	department_id is not null
+group by
+	department_id
