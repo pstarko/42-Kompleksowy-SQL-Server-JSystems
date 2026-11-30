@@ -112,3 +112,28 @@ where
 	and salary between 5000 and 20000
 order by	
 	per_hour
+/*
+10. Pokaż wszystkie informacje o pracownikach z literą „a” na końcu imienia, którzy mają
+jakąkolwiek płacę dodatkową(commission_pct). Wyniki posortuj po 4 kolumnie (5 wierszy)
+*/
+
+select
+	*
+	from employees
+where
+	first_name like '%a'
+	and commission_pct is not null
+order by 4
+
+/*
+11. Pokaż imiona i nazwiska wszystkich pracowników, których szefem jest pracownik o id 120 i w
+swoim imieniu mają literę „e” (4 wiersze)
+*/
+
+select
+	first_name,
+	last_name
+	from employees
+where
+	manager_id = 120
+	and first_name like '%e%'
