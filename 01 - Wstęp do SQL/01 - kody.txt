@@ -1,0 +1,344 @@
+select
+	*
+	from employees
+
+select
+	e.*
+	from employees e
+
+select
+	last_name,
+	salary,
+	department_id
+	from employees
+
+select
+	top(5) last_name
+from Employees
+
+select
+	top(10) percent last_name
+from Employees
+
+
+select
+	top(6) with ties salary
+from Employees
+order by salary
+
+--aliasy
+select
+	first_name "to jest imię",
+	last_name as nazwisko,
+	placa = salary,
+	salary + 999 z_podwyzka
+from Employees
+
+
+select
+	first_name,
+	last_name,
+	salary
+from Employees
+where 
+	salary > 15000
+
+--like
+select
+	employee_id,
+	first_name,
+	last_name,
+	salary,
+	department_id
+from employees
+where 
+	first_name like 's%'
+
+select
+	employee_id,
+	first_name,
+	last_name,
+	salary,
+	department_id
+from employees
+where 
+	first_name like '_a%'
+
+
+select
+	employee_id,
+	first_name,
+	last_name,
+	salary,
+	department_id
+from employees
+where 
+	first_name not like '_a%'
+
+--between
+select
+	employee_id,
+	first_name,
+	last_name,
+	salary,
+	department_id
+from employees
+where 
+	salary between 4800 and 8000
+
+select
+	employee_id,
+	first_name,
+	last_name,
+	salary,
+	department_id
+from employees
+where 
+	salary not between 4800 and 8000
+
+select
+	employee_id,
+	first_name,
+	last_name,
+	salary,
+	department_id
+from employees
+where 
+	salary >= 4800 
+	and salary <= 8000
+
+--AND i OR
+select
+	employee_id,
+	first_name,
+	last_name,
+	salary,
+	commission_pct,
+	department_id
+from employees
+where 
+	salary > 5000
+	and department_id <> 30
+	or department_id = 50
+
+select
+	employee_id,
+	first_name,
+	last_name,
+	salary,
+	commission_pct,
+	department_id
+from employees
+where 
+	salary > 5000
+	or department_id = 50
+	and department_id <> 30
+
+select
+	employee_id,
+	first_name,
+	last_name,
+	salary,
+	commission_pct,
+	department_id
+from employees
+where 
+	(salary > 5000
+	or department_id = 50)
+	and department_id <> 30
+
+--IN
+select
+	employee_id,
+	first_name,
+	last_name,
+	salary,
+	department_id
+from employees
+where 
+	department_id IN (10,20,30)
+
+select
+	employee_id,
+	first_name,
+	last_name,
+	salary,
+	department_id
+from employees
+where 
+	department_id = 10
+	or department_id = 20
+	or department_id = 30
+
+select
+	employee_id,
+	first_name,
+	last_name,
+	salary,
+	department_id
+from employees
+where 
+	department_id not IN (10,20,30)
+
+
+--NULL
+select 
+	last_name,
+	salary,
+	commission_pct,
+	ISNULL(commission_pct, 0),
+	salary + (salary * ISNULL(commission_pct, 0)) pelna_pensja
+	from employees
+
+select 
+	last_name,
+	salary,
+	commission_pct,
+	ISNULL(commission_pct, 0),
+	salary + (salary * ISNULL(commission_pct, 0)) pelna_pensja
+	from employees
+where
+	commission_pct is null
+
+select 
+	last_name,
+	salary,
+	commission_pct,
+	ISNULL(commission_pct, 0),
+	salary + (salary * ISNULL(commission_pct, 0)) pelna_pensja
+	from employees
+where
+	commission_pct is not null
+
+--COALESCE
+create table coalesce_problem (col1 int, col2 int, col3 int);
+
+insert into coalesce_problem values (null,null,1);
+insert into coalesce_problem values (null,2,1);
+insert into coalesce_problem values (3,2,1);
+
+select * from coalesce_problem
+
+select 
+	col1,
+	col2,
+	col3,
+	coalesce(col1,col2,col3) result
+from coalesce_problem 
+
+drop table coalesce_problem
+
+
+select 
+	last_name,
+	salary,
+	commission_pct,
+	coalesce(commission_pct, 0),
+	salary + (salary * coalesce(commission_pct, 0)) pelna_pensja
+	from employees
+where
+	commission_pct is not null
+
+
+select
+	employee_id,
+	first_name,
+	last_name,
+	salary,
+	job_id
+from employees
+where 
+	job_id in ('AD_VP')
+
+select
+	employee_id,
+	first_name,
+	last_name,
+	salary,
+	job_id
+from employees
+where 
+	department_id in ('10')
+
+
+select 
+	last_name,
+	salary,
+	commission_pct,
+	salary + (salary * coalesce(commission_pct, 0)) pelna_pensja
+	from employees
+where
+	salary + (salary * coalesce(commission_pct, 0)) > 10000
+
+/*
+Kolejność wykonywania klauzul:
+	1. FROM
+	2. WHERE
+	3. GROUP BY
+	4. HAVING 
+	5. SELECT
+	6. ORDER BY 
+*/
+
+select 
+	last_name,
+	salary,
+	commission_pct,
+	salary + (salary * coalesce(commission_pct, 0)) pelna_pensja
+	from employees
+where
+	salary + (salary * coalesce(commission_pct, 0)) > 10000
+order by
+	pelna_pensja
+
+select 
+	last_name,
+	salary,
+	commission_pct,
+	salary + (salary * coalesce(commission_pct, 0)) pelna_pensja
+	from employees
+where
+	salary + (salary * coalesce(commission_pct, 0)) > 10000
+order by
+	pelna_pensja desc
+
+select 
+	last_name,
+	salary,
+	department_id,
+	salary + (salary * coalesce(commission_pct, 0)) pelna_pensja
+	from employees
+order by
+	department_id,
+	pelna_pensja desc
+
+
+select 
+	last_name,
+	salary,
+	department_id,
+	salary + (salary * coalesce(commission_pct, 0)) pelna_pensja
+	from employees
+order by
+	2
+
+--0,0041511
+--0,0166377
+
+--DISTINCT
+select 
+	DISTINCT department_id
+	from employees
+
+--Tworzenie tabeli tymczasowej
+
+IF OBJECT_ID('#Dept_10') IS NOT NULL
+	DROP TABLE #Dept_10;
+GO
+
+SELECT *
+	INTO #Dept_10
+	FROM Employees
+	WHERE department_id = 10
+
+select * from #Dept_10
