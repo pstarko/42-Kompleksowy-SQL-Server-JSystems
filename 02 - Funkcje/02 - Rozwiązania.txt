@@ -10,3 +10,19 @@ select
 	CONCAT(left(job_id,2), employee_id) code,
 	CONCAT(substring(job_id, 1, 2), employee_id) code
 	from employees
+
+
+/*
+2. Pozamieniaj litery l, m oraz k i zamień je na X. Zarówno poprzez funkcję TRANSLATE
+jak i REPLACE
+*/
+
+select
+	last_name,
+	translate(last_name,'lmk','XXX') trans_,
+	replace(
+		replace(
+			replace(last_name,'l','X'),
+								'm','X'),
+									'k','X') repla_
+	from employees
