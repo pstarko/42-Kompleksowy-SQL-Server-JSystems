@@ -7,7 +7,7 @@ poniedziałek: 9:00 - 15:30<br>
 wtorek: 9:00 - 15:30<br>
 środa: 8:30 - 15:00<br>
 czwartek: 8:30 - 15:00<br>
-piątek: 8:00 - 13:30<br>
+piątek: 8:00 - 13:00<br>
 <br>
 📋 Wymagania wstępne<br><br>
 <br>
