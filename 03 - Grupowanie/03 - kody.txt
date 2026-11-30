@@ -1,0 +1,101 @@
+--Grupowanie
+
+select
+	max(salary),
+	min(salary),
+	avg(salary),
+	sum(salary),
+	count(*)
+	from employees
+
+select
+	count(*),
+	count(commission_pct),
+	count(isnull(commission_pct,0))
+	from employees
+
+
+select
+	count(1),
+	count('dzik jest dziki')
+	from employees
+
+select 
+    count(department_id) dept, 
+    count(distinct department_id) dist_dept
+    from employees
+
+select
+	department_id,
+	sum(salary)
+	from employees
+group by
+	department_id
+
+select
+	department_id,
+	job_id,
+	sum(salary)
+	from employees
+group by
+	department_id,
+	job_id
+
+
+select
+	department_id,
+	sum(salary)
+	from employees
+group by
+	department_id
+having
+	sum(salary) > 100000
+
+select
+	department_id,
+	sum(salary)
+	from employees
+where
+	sum(salary) > 100000
+group by
+	department_id
+
+
+select
+	department_id,
+	sum(salary)
+	from employees
+group by
+	department_id
+having
+	department_id in (10,20,30)
+
+select
+	department_id,
+	sum(salary)
+	from employees
+where
+	department_id in (10,20,30)
+group by
+	department_id
+
+select
+	department_id,
+	sum(salary)
+	from employees
+where
+	department_id in (10,20,30)
+group by
+	department_id
+having
+	sum(salary) > 20000
+
+select
+	department_id,
+	sum(salary)
+	from employees
+group by
+	department_id
+having
+	department_id in (10,20,30) 
+	and sum(salary) > 20000
