@@ -28,3 +28,29 @@ select
 where
 	department_id <> 20
 
+/*
+4. wyświetl wszystkie informacje pracownikach na etatach AC_ACCOUNT i FI_ACCOUNT i posortuj
+ich według daty zatrudnienia(malejąco) (6 wierszy)
+*/
+
+select
+	*
+	from employees
+where
+	job_id in ('AC_ACCOUNT', 'FI_ACCOUNT')
+order by
+	hire_date desc
+
+/*
+5. wybierz tylko employee_id, last_name i job_id z departamentów 30,40 w kolejności rosnących
+podstawowych zarobków (7 wierszy)
+*/
+select
+	employee_id,
+	last_name,
+	job_id
+	from employees
+where
+	department_id in (30, 40)
+order by
+	salary
