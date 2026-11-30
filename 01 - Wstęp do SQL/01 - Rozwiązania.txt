@@ -8,3 +8,23 @@ select
 	(salary + (salary * ISNULL(commission_pct,0))) * 12 roczna_pensja
 	from employees
 order by last_name
+
+/*
+2. Wyświetl całość informacji o departamentach sortując wynik według nazw (27 wierszy)
+*/
+
+select
+	*
+	from departments
+order by
+	department_name
+
+/*
+3. Wyświetl listę job_id bez duplikatów(z tabeli employees) bez departamentu 20 (17 wierszy)
+*/
+select
+	distinct job_id
+	from employees
+where
+	department_id <> 20
+
