@@ -80,3 +80,35 @@ select
 	from employees
 where
 	last_name like '%an'
+
+/*
+8. wyświetl nazwisko i płace podstawową tych którzy zarabiają powyżej 10000 i mają szefa (14
+wierszy)
+*/
+
+select
+	last_name,
+	salary
+	from employees
+where
+	salary > 10000
+	and manager_id is not null
+	--and manager_id > 0 
+
+/*
+9. wyświetl nazwiska, etaty i stawki godzinowe tych pracowników, którzy nie pracują jako AD_VP,
+PU_CLERK i SA_MAN i którzy zarabiają w przedziale od 5000 do 20000. Wyniki uszereguj
+według stawek godzinowych pracowników(przyjmij 20 dniowy miesiąc pracy i 8 godzinny dzień
+pracy) (tylko płaca podstawowa) (50 wierszy)
+*/
+
+select
+	last_name,
+	job_id,
+	salary / 20 / 8 per_hour
+	from employees
+where
+	job_id not in ('AD_VP','PU_CLERK',  'SA_MAN')
+	and salary between 5000 and 20000
+order by	
+	per_hour
