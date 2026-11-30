@@ -70,3 +70,19 @@ select
 where
 	last_name like '%O%'
 	and last_name like '%R%'
+
+
+/*
+7. Czy istnieje dział, który zarobi łącznie ponad 50000 (salary), gdy otrzyma 10% wzrost
+każdego roku przez 10 lat? Pokaż identyfikator tego działu (7 wierszy)
+
+*/
+
+select
+	department_id,
+	sum(salary) * power(1.1, 10) suma
+	from employees
+group by
+	department_id
+having
+	sum(salary) * power(1.1, 10) > 50000
