@@ -45,3 +45,28 @@ where
 	department_id is not null
 group by
 	department_id
+
+
+/*
+5. Dla każdego szefa wyświetl pensję najgorzej zarabiającego podwładnego. Sortuj
+wyniki według malejącej pensji (19 wierszy).
+*/
+
+select
+	manager_id,
+	min(salary) mini
+	from employees
+group by
+	manager_id
+order by mini desc 
+
+/*
+6. Sprawdź, ilu mamy pracowników z literą O i R w nazwisku
+*/
+
+select
+	count(employee_id)
+	from employees
+where
+	last_name like '%O%'
+	and last_name like '%R%'
