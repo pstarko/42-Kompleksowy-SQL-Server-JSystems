@@ -80,4 +80,23 @@ select
 	round(power(((134 % 8) * sqrt(81)) / 244, 4) + 0.0097, 4) result
 
 
+/*
+6. Wiedząc, że do otrzymania nagrody trzeba pracować 10 lat pokaż dane: datę
+zatrudnienia, ile lat pracy, ile lat do nagrody oraz informacje o tym, że ktoś już
+odebrał nagrodę. Jeśli komuś do nagrody brakuje mniej niż 2 lata napisz: „jeszcze
+troszeczkę!” – (Stan na 2025-02-02)
 
+*/
+
+SELECT 
+	last_name,
+	hire_date,
+	DATEDIFF(year, hire_date, '2025-02-02') ile_lat_pracuje,
+	DATEADD(year, 10, hire_date) rok_nagrody,
+	DATEDIFF(year, '2025-02-02', DATEADD(year, 10, hire_date)) ile_lat_do_nagrody,
+	CASE
+		WHEN DATEDIFF(year, '2025-02-02', DATEADD(year, 10, hire_date)) < 0 THEN 'Nagroda odebrana'
+		WHEN DATEDIFF(year, '2025-02-02', DATEADD(year, 10, hire_date)) < 2 THEN 'jeszcze troszeczkę'
+		ELSE CONCAT('jeszcze ', DATEDIFF(year, '2025-02-02', DATEADD(year, 10, hire_date)), ' lat') 
+	END result
+	from employees
