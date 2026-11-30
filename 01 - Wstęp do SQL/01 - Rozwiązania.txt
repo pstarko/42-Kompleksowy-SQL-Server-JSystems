@@ -137,3 +137,29 @@ select
 where
 	manager_id = 120
 	and first_name like '%e%'
+
+/*
+12. Czy są pracownicy, którzy w ciągu 5 lat spłacą kawalerkę, która kosztowała 250 000 wiedząc, że
+mogą odłożyć tylko ćwiartkę ze swojej pełnej miesięcznej pensji? Pokaż ich imiona, nazwiska
+pensję miesięczną i ile mogą miesięcznie odkładać (5 wierszy)
+*/
+
+select
+	first_name,
+	last_name,
+	salary + (salary * isnull(commission_pct,0)) pensja,
+	(salary + (salary * isnull(commission_pct,0))) / 4 odkladaja_co_miesiac
+	from employees
+where
+	(salary + (salary * isnull(commission_pct,0))) / 4 * 12 * 5 >= 250000
+
+/*
+13. Pokaż wszystkie dane z tabeli jobs, etatów na które zmieściły by się osoby zarabiające 10000.
+Skorzystaj z właściwej tabeli i użyj between (8 wierszy)
+*/
+
+select
+	*
+	from jobs
+where
+	10000 between min_salary and max_salary
