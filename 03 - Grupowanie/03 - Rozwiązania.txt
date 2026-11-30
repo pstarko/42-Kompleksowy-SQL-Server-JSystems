@@ -86,3 +86,17 @@ group by
 	department_id
 having
 	sum(salary) * power(1.1, 10) > 50000
+
+/*
+11. Zbuduj zapytanie, które liczy liczbę liter w kombinacji pracowników FIRST i LAST
+NAME i wyświetla liczbę nazw z podaną liczbą liter (12 wierszy)
+
+*/
+
+select
+	len(concat(first_name, last_name)) liczba_znakow,
+	count(*) ilosc
+	from employees
+group by
+	len(concat(first_name, last_name))
+order by liczba_znakow
