@@ -44,3 +44,20 @@ select
 where
 	e.hire_date = (select min(hire_Date) from employees
 					where department_id = e.department_id)
+
+
+/*
+4. Wyświetlaj te nazwy stanowisk, w których nie zatrudniono nikogo z działu
+MARKETING (17 wierszy)
+*/
+
+--JOBS -> EMPLOYEES -> DEPARTMENTS
+
+select
+	*
+	from jobs
+where
+	job_id in (select job_id from employees
+				where department_id != (select department_id from departments
+											where department_name = 'Marketing'))
+
