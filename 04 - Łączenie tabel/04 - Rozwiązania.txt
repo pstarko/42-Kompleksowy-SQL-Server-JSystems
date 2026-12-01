@@ -59,4 +59,16 @@ where
 	l.city in ('Stretford', 'Bombay', 'Sydney', 'London', 'Munich', 'Seattle')
 group by
 	l.city
+
+/*
+5. Pokaż liczbę pracowników, którzy nie pracują w prowincji stanowej, zaczynając od
+litery T (1 wiersz) (1 wiersz)
+*/
+
+select
+	count(e.employee_id) ilosc
+	from employees e join departments d on e.department_id = d.department_id
+					 join locations l on d.location_id = l.location_id
+where
+	upper(l.state_province) not like 'T%'
 	
