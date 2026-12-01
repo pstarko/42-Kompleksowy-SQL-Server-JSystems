@@ -1,0 +1,13 @@
+/*
+1. Wyświetl nazwiska i stanowiska pracowników pracujących w tym samym dziale co
+pracownik o nazwisku Yang (3 wiersze)
+*/
+
+select
+	e.first_name,
+	e.last_name,
+	(select j.job_title from jobs j where j.job_id = e.job_id) jt
+	from employees e
+where
+	e.department_id = (Select department_id from employees
+						where last_name = 'Yang')
