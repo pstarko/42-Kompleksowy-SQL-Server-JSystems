@@ -1,0 +1,59 @@
+/*
+	Sterta vs indeks klastrowy
+
+--> Setup
+
+*/
+
+set statistics io on
+
+--logical reads 696
+select * from alldata
+
+SELECT * FROM AllData 
+order by ModifiedDate
+
+SELECT distinct city FROM AllData 
+
+EXEC sp_spaceused 'AllData'
+--AllData	18774   5568 KB	5568 KB	8 KB	0 KB
+--AllData	18774   5256 KB	5160 KB	32 KB	64 KB
+--AllData	18774   10376 KB	10312 KB	48 KB	16 KB
+
+/*
+	HEAP - tabela jako sterta 
+*/
+
+SELECT * FROM sys.indexes WHERE object_id = OBJECT_ID('AllData')
+
+
+SELECT * FROM AllData WHERE FirstName = 'Eric'
+
+SELECT * FROM AllData WHERE Country = 'Germany'
+
+SELECT * FROM AllData WHERE ID = 1667
+
+SELECT * FROM AllData ORDER BY ID
+
+/*
+	CLUSTERED INDEX	
+*/
+
+CREATE CLUSTERED INDEX IDX_CL_AllData_ID ON AllData (ID)
+
+SELECT * FROM AllData WHERE ID = 1667
+
+-- klastrowy, unikalny
+CREATE UNIQUE CLUSTERED INDEX IDX_CL_AllData_ID ON AllData (ID)
+
+SELECT * FROM sys.indexes WHERE object_id = OBJECT_ID('AllData')
+
+
+
+update AllData set  LastName = 'xxx'
+
+alter index IDX_CL_AllData_ID on alldata rebuild
+
+
+
+
