@@ -72,3 +72,21 @@ select
 where
 	upper(l.state_province) not like 'T%'
 	
+
+/*
+6. Pokaż wszystkie informacje o pracownikach, którzy są zatrudnieni na stanowisku
+Accountant oraz Purchasing Clerk, których roczny dochód przekracza 37200. Roczny
+dochód jest dwunastokrotnością wynagrodzenia podstawowego wraz z prowizją (5
+wierszy)
+*/
+
+select
+	e.first_name,
+	e.last_name,
+	j.job_title,
+	(salary + (salary * isnull(commission_pct,0))) * 12 year_income
+	from employees e join jobs j on e.job_id = j.job_id
+where
+	(salary + (salary * isnull(commission_pct,0))) * 12 > 37200
+	and 
+	j.job_title in ('Accountant', 'Purchasing Clerk')
