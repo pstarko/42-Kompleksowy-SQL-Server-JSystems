@@ -32,5 +32,18 @@ select
 					 join locations l on l.location_id = d.location_id and l.city in ('Toronto','London')
 
 
+/*
+3. Pokaż poniższy raport nazwisk i nazw departamentów. Uwzględnij departamenty,
+które nie zatrudniają pracowników. Nie bierz pod uwagę zespołu Operations(121
+wierszy)
+*/
 
+select
+	e.last_name,
+	d.department_name
+	from employees e right join departments d on e.department_id = d.department_id
+where
+	d.department_name not in ('Operations')
+
+	
 	
