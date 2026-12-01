@@ -1,0 +1,170 @@
+--kartezjan
+
+select 
+	*
+	from employees, departments
+order by 1
+
+select
+	*
+	from departments
+
+--wewnętrzne z kartezjana
+select 
+	*
+	from employees e, departments d
+where
+	e.department_id = d.department_id
+
+--wewnętrzne
+select 
+	*
+	from employees e JOIN departments d ON e.department_id = d.department_id
+
+--wewnętrzne z kartezjana
+select 
+	*
+	from employees e, departments d, jobs j
+where
+	e.department_id = d.department_id
+	and e.job_id = j.job_id
+
+--wewnętrzne
+select 
+	*
+	from employees e JOIN departments d ON e.department_id = d.department_id
+					 JOIN jobs j on e.job_id = j.job_id
+
+--wewnętrzne
+select 
+	*
+	from employees e INNER JOIN departments d ON e.department_id = d.department_id
+
+--wewnętrzne nierównościowe
+select 
+	e.last_name,
+	e.salary,
+	e.job_id emp_job_id,
+	j.min_salary,
+	j.max_salary,
+	j.job_id 
+    from  employees e join jobs j  on e.salary between j.min_salary and j.max_salary
+order by 1
+
+
+--zewnętrzne
+
+select 
+	e.department_id,
+	d.department_id,
+	d.department_name
+	from  employees e right join departments d on e.department_id=d.department_id
+
+
+select 
+	e.department_id,
+	e.last_name,
+	d.department_id,
+	d.department_name
+	from  employees e left join departments d on e.department_id=d.department_id
+
+--FULL = wewnętrzne + lewostrone zewnętrzne + prawostronne zewnętrzne
+select 
+	e.department_id,
+	e.last_name,
+	d.department_id,
+	d.department_name
+	from  employees e full join departments d on e.department_id=d.department_id
+
+
+CREATE TABLE Klienci (
+KlientID INT IDENTITY(1,1) PRIMARY KEY,
+Imie NVARCHAR(50) NOT NULL
+);
+
+CREATE TABLE Zamowienia (
+ZamowienieID INT IDENTITY(1,1) PRIMARY KEY,
+KlientID INT NOT NULL,
+DataZamowienia DATE NOT NULL,
+CONSTRAINT FK_Zamowienia_Klienci
+    FOREIGN KEY (KlientID)
+    REFERENCES Klienci(KlientID)
+);
+
+insert into Zamowienia(KlientID, DataZamowienia) values (2, GETDATE())
+
+insert into klienci (imie) values ('Stachu')
+insert into klienci (imie) values ('Igancy')
+insert into klienci (imie) values ('Izabela')
+insert into klienci (imie) values ('Starski')
+
+select * from klienci
+
+select
+	*
+	from Klienci k full join Zamowienia z on k.KlientID=z.KlientID
+
+--selfjoin
+select
+	e.employee_id,
+	e.last_name,
+	e.manager_id,
+	b.employee_id,
+	b.last_name,
+	b.manager_id
+    from employees e left join employees b on e.employee_id=b.manager_id
+
+--anty bzdura
+select 
+	*
+	from employees e JOIN departments d ON e.department_id = d.department_id
+
+select 
+	*
+	from departments d JOIN employees e ON e.department_id = d.department_id
+
+
+--antyjoin
+select
+	e.last_name,
+	e.department_id,
+	d.department_id,
+	d.department_name
+    from  employees e join departments d on e.department_id != d.department_id
+order by 1
+
+
+CREATE FUNCTION depart(@dept_id int)
+RETURNS TABLE
+AS
+RETURN
+SELECT 
+department_id,
+department_name
+from departments
+where department_id = @dept_id
+
+
+select * from dbo.depart(50)
+
+select
+count(*) liczba_wierszy
+from employees e cross apply depart(e.department_id)
+
+--wierszowe
+select department_id from employees
+union --brak powtórzeń
+select department_id from departments
+
+select department_id from employees
+union all --z powtórzeniami
+select department_id from departments
+
+
+select department_id from employees
+intersect --część wspólna
+select department_id from departments
+
+select department_id from departments
+except --różnica
+select department_id from employees
