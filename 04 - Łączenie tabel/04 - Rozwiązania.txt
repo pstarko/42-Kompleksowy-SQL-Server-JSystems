@@ -90,3 +90,31 @@ where
 	(salary + (salary * isnull(commission_pct,0))) * 12 > 37200
 	and 
 	j.job_title in ('Accountant', 'Purchasing Clerk')
+
+
+/*
+9. Dla każdej nazwy działu wyświetl liczbę zatrudnionych pracowników i ich średnią
+płacę w zaokrągleniu do dwóch miejsc po przecinku (11 wierszy)
+*/
+
+select
+    d.department_name,
+    count(*) counter,
+    CONCAT(cast(round(avg(e.salary),2) as money) , ' zł') avg
+    from employees e join departments d on  e.department_id = d.department_id
+group by d.department_name
+
+/*
+10. Pokaż te job_title, gdzie ilość zatrudnionych na to stanowisko pracowników
+przekracza liczbę 10 (3 wiersze)
+*/
+
+select
+    j.job_title,
+    count(*) counter
+    from employees e join jobs j on e.job_id = j.job_id    				 
+group by 
+    j.job_title
+having 
+	count(*) > 10
+order by 2 desc
