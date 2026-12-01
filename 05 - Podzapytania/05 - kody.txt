@@ -1,0 +1,140 @@
+--Podzapytania
+
+select 
+	first_name,
+	last_name,
+	department_id 
+from employees 
+where
+	department_id = 
+		(select department_id from departments  
+		where department_name = 'Shipping')
+
+select 
+	first_name,
+	last_name,
+	e.department_id 
+from employees e join departments d on e.department_id = d.department_id 
+where department_name = 'Shipping'
+
+
+select 
+	first_name,
+	last_name,
+	department_id 
+from employees 
+where
+	department_id in
+			(select department_id from departments  
+			where department_name in ('Shipping','Administration'))
+
+
+--ANY, ALL
+select 
+    first_name,
+    last_name,
+    salary,
+    department_id
+    from employees
+where salary >ANY (select salary from employees
+                            where department_id = 20)
+
+select 
+    first_name,
+    last_name,
+    salary,
+    department_id
+    from employees
+where salary > (select min(salary) from employees
+                            where department_id = 20)
+
+select 
+    first_name,
+    last_name,
+    salary,
+    department_id
+    from employees
+where salary >ALL (select salary from employees
+                            where department_id = 20)
+
+select 
+    first_name,
+    last_name,
+    salary,
+    department_id
+    from employees
+where salary > (select max(salary) from employees
+                            where department_id = 20)
+
+--Korelacja
+select 
+    first_name,
+    last_name,
+    salary,
+    department_id
+    from employees e
+where salary >  (select avg(salary) from employees
+                    where department_id = e.department_id)
+
+--EXISTS i NOT EXISTS
+
+select 
+    first_name,
+    last_name,
+    salary,
+    department_id
+    from employees e
+where EXISTS  (select 1 from departments
+                    where department_name = 'Shipping'  
+                    and department_id = e.department_id)
+
+select 
+    first_name,
+    last_name,
+    salary,
+    department_id
+    from employees e
+where NOT EXISTS  (select 1 from departments
+                    where department_name = 'Shipping'  
+                    and department_id = e.department_id)
+
+--table derrived i column derrived
+select 
+    first_name,
+    last_name,
+    salary + (salary * isnull(commission_pct,0)) full_salary
+    from employees e
+where full_salary > 15000
+
+select
+    t1.*
+    from (
+        select 
+            first_name,
+            last_name,
+            salary + (salary * isnull(commission_pct,0)) full_salary
+            from employees e ) t1
+where 
+    t1.full_salary > 15000
+
+select 
+    first_name,
+    last_name,
+    salary + (salary * isnull(commission_pct,0)) full_salary
+    from employees e
+where 
+    salary + (salary * isnull(commission_pct,0)) > 15000
+
+
+select 
+    first_name,
+    last_name,
+    (select department_name from departments where department_id = e.department_id) dep_name
+    from employees e
+
+select 
+    t1.first_name,
+    t1.last_name
+    from (select first_name, last_name, department_id
+                from employees
+                where department_id =10) t1
