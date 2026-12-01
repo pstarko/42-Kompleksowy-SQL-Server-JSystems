@@ -55,5 +55,65 @@ update AllData set  LastName = 'xxx'
 alter index IDX_CL_AllData_ID on alldata rebuild
 
 
+/*
+	PRIMARY KEY = indeks unikalny (klastrowy) 
+	
+*/
+
+ALTER TABLE AllData ADD CONSTRAINT PK_AllData PRIMARY KEY(ID)
+
+/*
+	HEAP vs CLUSTERED INDEX
+	
+*/
+
+SELECT * INTO AllData_heap
+FROM AllData WHERE 1=2
+
+SELECT * INTO AllData_ci
+FROM AllData WHERE 1=2
+
+select * from AllData_heap
+
+
+CREATE UNIQUE CLUSTERED INDEX IDX_CL_AllData_ID ON AllData_ci (ID)
+
+
+INSERT INTO AllData_heap --logical reads 19449
+SELECT * FROM AllData
+
+INSERT INTO AllData_ci
+SELECT * FROM AllData --logical reads 3437
+
+EXEC sp_spaceused 'AllData_heap'
+
+EXEC sp_spaceused 'AllData_ci'
+
+
+
+/*
+	IGNORE_DUP_KEY 	
+*/
+
+SELECT TOP 6 ID, FirstName, LastName INTO AllData2
+FROM AllData ORDER BY ID desc
+
+
+SELECT * FROM AllData2
+
+CREATE UNIQUE CLUSTERED INDEX IDX_CL_AllData2_ID ON AllData2 (ID)
+
+SELECT * FROM sys.indexes WHERE object_id = OBJECT_ID('AllData2')
+
+INSERT INTO AllData2 (ID, FirstName, LastName) VALUES 
+	('1', 'Kevin', 'Sullivan'),
+	('2', 'David', 'King'),
+	('3', 'Margie', 'Shoop'),
+	('18769', 'Annik', 'Stahl')
+
+CREATE UNIQUE CLUSTERED INDEX IDX_CL_AllData2_ID ON AllData2 (ID) 
+WITH (DROP_EXISTING = ON, IGNORE_DUP_KEY = ON)
+GO
+
 
 
