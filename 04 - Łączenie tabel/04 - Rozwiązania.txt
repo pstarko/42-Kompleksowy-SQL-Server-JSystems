@@ -1,0 +1,11 @@
+/*
+1. Pokaż imię, nazwisko, numer działu i stanowisko dla wszystkich pracowników (106
+wierszy)
+*/
+
+select
+	e.first_name,
+	e.last_name,
+	e.department_id,
+	j.job_title
+	from employees e join jobs j on e.job_id = j.job_id
