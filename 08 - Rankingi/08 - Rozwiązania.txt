@@ -71,4 +71,67 @@ select
 			from employees e join departments d on e.department_id=d.department_id
 							 join locations l on d.location_id=l.location_id ) t1
 where
-	t1.rnk <=5			  
+	t1.rnk <=5	
+
+
+
+
+/*
+5. Policz pracowników dla każdego departamentu i dodaj ranking procentowy (użyj funkcji
+PERCENT_RANK).
+
+6. Zmodyfikuj zapytanie z punktu poprzedniego w taki sposób, aby otrzymać informacje o
+departamentach, które lokują się w 25% najliczniej obsadzonych departamentów.
+*/
+--5
+select
+	d.department_name,
+	COUNT(*) counter,
+	percent_rank() over (order by count(*) desc) * 100 prk
+	from employees e join departments d on e.department_id=d.department_id
+group by 
+	d.department_name
+
+--6
+select
+	t1.*
+	from (
+	select
+		d.department_name,
+		COUNT(*) counter,
+		percent_rank() over (order by count(*) desc) * 100 prk
+		from employees e join departments d on e.department_id=d.department_id
+	group by 
+		d.department_name ) t1
+where 
+	t1.prk <=25
+go
+
+--CTE - Common Table Expression
+
+WITH t1 AS (
+    SELECT
+        d.department_name,
+        COUNT(*) AS counter,
+        PERCENT_RANK() OVER (ORDER BY COUNT(*) DESC) * 100 AS prk
+    FROM employees e  JOIN departments d  ON e.department_id = d.department_id
+    GROUP BY
+        d.department_name
+)
+SELECT t1.*
+FROM t1
+WHERE t1.prk <= 25;
+
+WITH t1 AS (
+    SELECT
+        d.department_name,
+        COUNT(*) AS counter,
+        PERCENT_RANK() OVER (ORDER BY COUNT(*) DESC) * 100 AS prk
+    FROM employees e  JOIN departments d  ON e.department_id = d.department_id
+    GROUP BY
+        d.department_name
+),
+t2 as (select * from departments)
+SELECT t1.*
+FROM t1 join t2 on t2.department_name = t1.department_name
+WHERE t1.prk <= 25;		  
