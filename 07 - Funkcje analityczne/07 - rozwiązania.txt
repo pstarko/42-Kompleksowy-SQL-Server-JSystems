@@ -69,3 +69,27 @@ group by
 having
 	grouping(department_id) <> 1
 	or grouping(job_id) <> 1
+
+
+
+/*
+5. Pokaż ilość pracowników dla poszczególnych regionów i krajów wraz z podsumowaniami.
+Pokaż podsumowania dla regionów i nie zapomniej o krajach, w których nikt nie jest
+zatrudniony (30 wierszy)
+
+*/
+
+select
+	IIF(GROUPING(r.region_name) = 1 and GROUPING(c.country_name) = 1, 'Podsumowanie: ', r.region_name) region,
+	iif(GROUPING(c.country_name) = 1, '-------',c.country_name) country,
+	count(employee_id) ilosc
+	from employees e join departments d on e.department_id = d.department_id
+				     join locations l on d.location_id = l.location_id
+					 right join countries c on l.country_id = c.country_id
+					 join regions r on r.region_id = c.region_id
+group by
+	cube (r.region_name, c.country_name)
+having
+	r.region_name is not null
+	or (grouping(region_name) = 1 and grouping(country_name) = 1)
+order by 1 desc, 2 desc
