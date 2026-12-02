@@ -1,0 +1,27 @@
+/*
+1. Pokaż sumę plac dla każdego departamentu z podsumowaniem (12 wierszy)
+*/
+
+select
+	department_id,
+	sum(salary)
+	from employees
+where department_id is not null
+group by 
+	rollup (department_id)
+
+
+/*
+2. Zamień NULL na wartość RESULT (12 wierszy)
+*/
+
+select
+	CASE
+		WHEN GROUPING(department_id) = 1 THEN 'RESULT: '
+		ELSE cast(department_id as varchar)
+	END,
+	sum(salary)
+	from employees
+--where department_id is not null
+group by 
+	rollup (department_id)
