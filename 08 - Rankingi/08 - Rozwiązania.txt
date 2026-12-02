@@ -134,4 +134,21 @@ WITH t1 AS (
 t2 as (select * from departments)
 SELECT t1.*
 FROM t1 join t2 on t2.department_name = t1.department_name
-WHERE t1.prk <= 25;		  
+WHERE t1.prk <= 25;		
+
+
+
+/*
+9. Masz podzielić departamenty na cztery "koszyki" w zależności od ich pozycji w rankingu
+zbudowanym wg liczby zatrudnionych pracowników. W każdym koszyku powinno znaleźć się
+tyle samo departamentów (liczby departamentów w poszczególnych koszykach mogą się
+różnić o co najwyżej 1). 
+*/
+
+select 
+        d.department_name department_name,
+		count(*) counter,
+		rank() over (order by count(*)  DESC) rank,
+		CONCAT('Basket ', ntile(4) over (order by count(*) DESC)) basket        
+        from employees e join departments d on e.department_id=d.department_id
+group by d.department_name  
