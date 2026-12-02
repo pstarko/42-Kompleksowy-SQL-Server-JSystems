@@ -28,4 +28,25 @@ select
 	dense_rank() over (order by salary desc) rnk
 	from employees e join departments d on e.department_id=d.department_id
 					 join locations l on d.location_id=l.location_id
-						  
+		
+
+/*
+3. Zmodyfikuj zapytanie z poprzedniego punktu w taki sposób, aby otrzymać dane jedynie
+pięciu pierwszych pracowników w rankingu pensji (weź pod uwagę ranking zwykły)(5 wierszy)
+*/
+
+select
+	t1.*
+	from (
+		select 
+			e.first_name,
+			e.last_name,
+			e.salary,
+			l.street_address,
+			l.city,
+			rank() over (order by salary desc) rnk,
+			dense_rank() over (order by salary desc) drnk
+			from employees e join departments d on e.department_id=d.department_id
+							 join locations l on d.location_id=l.location_id ) t1
+where
+	t1.rnk <=5				  
