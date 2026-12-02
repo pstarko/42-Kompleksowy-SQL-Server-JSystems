@@ -1,0 +1,56 @@
+/*
+	OPERATORY 
+	Plany równoległe
+*/
+
+
+SELECT IDENTITY(int, 1,1) AS ID, * 
+INTO msgs
+FROM sys.messages
+
+
+SELECT * FROM msgs
+
+--9,28
+SELECT language_id, COUNT(*)
+FROM msgs
+GROUP BY language_id
+
+--11,16
+SELECT language_id, COUNT(*)
+FROM msgs
+GROUP BY language_id
+OPTION(MAXDOP 1)
+
+--poziom bazy
+SELECT * FROM sys.configurations WHERE name = 'cost threshold for parallelism'
+
+EXEC sp_configure 'show advanced options', 1
+GO
+RECONFIGURE
+GO
+
+EXEC sp_configure 'cost threshold for parallelism', 5
+GO
+RECONFIGURE
+GO
+
+
+CREATE OR ALTER FUNCTION dbo.GetLangName (@langid int)
+RETURNS nvarchar(100)
+AS 
+BEGIN
+	RETURN (SELECT TOP 1 alias FROM sys.syslanguages WHERE msglangid = @langid)
+END
+GO
+
+SELECT language_id, dbo.GetLangName(language_id) AS language, COUNT(*)
+FROM msgs
+GROUP BY language_id
+
+ALTER DATABASE AdventureWorks2025 SET COMPATIBILITY_LEVEL = 140
+
+ALTER DATABASE AdventureWorks2025 SET COMPATIBILITY_LEVEL = 170
+
+--Funkcje skalarne wspierają parallelismu od 2019
+--https://support.microsoft.com/pl-pl/topic/kb4538581-poprawka-problemy-z-skalarnym-podkre%C5%9Bleniem-udf-w-sql-server-2022-i-2019-r-f52d3759-a8b7-a107-1ab9-7fbee264dd5d
