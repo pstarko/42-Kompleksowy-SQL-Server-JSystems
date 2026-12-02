@@ -1,0 +1,31 @@
+/*
+1. Zbuduj zapytanie, które dla każdego pracownika pokaże jego miejsce zatrudnienia. Następnie
+utwórz ranking pracowników ze względu na zarobki bez prowizji(106 wierszy)
+*/
+select 
+	e.first_name,
+	e.last_name,
+	e.salary,
+	l.street_address,
+	l.city,
+	rank() over (order by salary desc) rnk
+	from employees e join departments d on e.department_id=d.department_id
+					 join locations l on d.location_id=l.location_id
+						  
+
+/*
+2. Zmodyfikuj zapytanie z p. 1 w taki sposób, aby w zbiorze wynikowym pojawiła się dodatkowa
+kolumna pokazująca ranking gęsty. Zwróć uwagę na różnice w obu rankingach(106 wierszy)
+*/
+
+select 
+	e.first_name,
+	e.last_name,
+	e.salary,
+	l.street_address,
+	l.city,
+	rank() over (order by salary desc) rnk,
+	dense_rank() over (order by salary desc) rnk
+	from employees e join departments d on e.department_id=d.department_id
+					 join locations l on d.location_id=l.location_id
+						  
