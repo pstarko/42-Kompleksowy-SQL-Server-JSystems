@@ -54,3 +54,66 @@ ALTER DATABASE AdventureWorks2025 SET COMPATIBILITY_LEVEL = 170
 
 --Funkcje skalarne wspierają parallelismu od 2019
 --https://support.microsoft.com/pl-pl/topic/kb4538581-poprawka-problemy-z-skalarnym-podkre%C5%9Bleniem-udf-w-sql-server-2022-i-2019-r-f52d3759-a8b7-a107-1ab9-7fbee264dd5d
+
+
+--Query Plan Cache
+
+dbcc freeproccache
+
+SELECT cp.refcounts --liczba obiektów w pamięci podręcznej, które odnoszą się do określonego planu
+	, cp.usecounts --ile razy konkretny plan był wyszukiwany, ale niekoniecznie używany
+	, cp.size_in_bytes --rozmiar w bajtach
+	, cp.cacheobjtype --jeden z dostępnych typów planów
+	, cp.objtype --typ obiektu planu zapytań
+	, cp.plan_handle --adres do wykorzystania przy dynamicznych zapytaniach
+FROM sys.dm_exec_cached_plans AS cp
+
+--plany zapytań z których baz danych zajmują miejsce w buffer pool
+SELECT 
+	dbs.name AS database_name,
+	cplan.refcounts, usecounts, size_in_bytes/1024 AS size_in_KB, cacheobjtype, objtype, 
+	qtext.text,
+	qplan.query_plan
+FROM sys.dm_exec_cached_plans cplan
+CROSS APPLY sys.dm_exec_sql_text(plan_handle) AS qtext
+CROSS APPLY sys.dm_exec_query_plan(cplan.plan_handle) AS qplan
+JOIN sys.databases AS dbs ON dbs.database_id = qtext.dbid
+
+SELECT Color, COUNT(*) FROM Production.Product GROUP BY Color
+GO
+SELECT Color, COUNT(*) FROM Production.Product GROUP BY Color
+GO
+SELECT Color, COUNT(*) FROM Production.Product GROUP BY Color
+GO
+SELECT Color, COUNT(*) FROM Production.Product GROUP BY Color
+
+
+--otrzymam informacje o planie powyższego zapytania
+SELECT 
+	dbs.name AS database_name,
+	cplan.refcounts, usecounts, size_in_bytes/1024 AS size_in_KB, cacheobjtype, objtype, 
+	qtext.text,
+	qplan.query_plan
+FROM sys.dm_exec_cached_plans cplan
+CROSS APPLY sys.dm_exec_sql_text(plan_handle) AS qtext
+CROSS APPLY sys.dm_exec_query_plan(cplan.plan_handle) AS qplan
+JOIN sys.databases AS dbs ON dbs.database_id = qtext.dbid
+WHERE qtext.text LIKE '%Color%'
+
+SELECT Color, 
+COUNT(*) 
+FROM Production.Product GROUP BY Color
+
+
+SELECT TOP (50)
+    cp.objtype,
+    cp.usecounts,
+    ce.original_cost,
+    ce.current_cost,
+    cp.size_in_bytes,
+    st.text
+FROM sys.dm_exec_cached_plans AS cp
+JOIN sys.dm_os_memory_cache_entries AS ce
+    ON cp.memory_object_address = ce.memory_object_address
+CROSS APPLY sys.dm_exec_sql_text(cp.plan_handle) AS st
+ORDER BY ce.current_cost ASC;
