@@ -49,4 +49,26 @@ select
 			from employees e join departments d on e.department_id=d.department_id
 							 join locations l on d.location_id=l.location_id ) t1
 where
-	t1.rnk <=5				  
+	t1.rnk <=5	
+
+
+/*
+4. Dokonaj kolejnej modyfikacji zapytania, tym razem chcemy uzyskać informacje o pięciu
+najmniej zarabiających pracownikach (ponownie użyj zwykłego rankingu).
+*/
+
+select
+	t1.*
+	from (
+		select 
+			e.first_name,
+			e.last_name,
+			e.salary,
+			l.street_address,
+			l.city,
+			rank() over (order by salary) rnk,
+			dense_rank() over (order by salary desc) drnk
+			from employees e join departments d on e.department_id=d.department_id
+							 join locations l on d.location_id=l.location_id ) t1
+where
+	t1.rnk <=5			  
