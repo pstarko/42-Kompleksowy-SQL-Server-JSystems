@@ -1,0 +1,74 @@
+--Funkcje analityczne
+
+select 
+    department_id,
+    sum(salary)
+    from employees
+where
+    department_id in (10,20,30)
+group by rollup(department_id)
+
+
+select 
+    department_id,
+    sum(salary)
+    from employees
+where
+    department_id in (10,20,30)
+group by cube(department_id)
+
+select 
+    department_id,
+    job_id,
+    sum(salary)
+    from employees
+where
+    department_id in (10,20,30)
+group by rollup(department_id, job_id)
+
+select 
+    department_id,
+    job_id,
+    sum(salary)
+    from employees
+where
+    department_id in (10,20,30)
+group by cube(department_id, job_id)
+
+
+select 
+    department_id,
+    job_id,
+    sum(salary),
+    grouping(department_id) grup_dept_id,
+    grouping(job_id) grup_job
+    from employees
+where
+    department_id in (10,20,30)
+group by cube(department_id, job_id)
+
+select 
+    department_id,
+    job_id,
+    sum(salary),
+    grouping_id(department_id,job_id) grup_
+    from employees
+where
+    department_id in (10,20,30)
+group by cube(department_id, job_id)
+
+select 
+    department_id,
+    job_id,
+    sum(salary) sum
+    from employees
+where department_id in (10,20,30)
+group by grouping sets((department_id), (department_id, job_id), (job_id))
+
+select 
+    department_id,
+    job_id,
+    sum(salary) sum
+    from employees
+where department_id in (10,20,30)
+group by grouping sets((department_id), (job_id), ())
