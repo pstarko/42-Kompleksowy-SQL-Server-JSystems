@@ -60,3 +60,40 @@ select
 	hire_date,
 	lag(concat(first_name,' ', last_name)) over (order by hire_date) poprzednik
 	from employees e 
+
+
+
+/*
+5. Pokaż raport pracowników zatrudnionych w poszczególnych departamentach (11 wierszy)
+*/
+
+
+SELECT
+    d.department_name,
+    STRING_AGG(last_name,',') WITHIN GROUP(ORDER BY last_name) AS lista_klientow
+FROM
+    employees e join departments d on e.department_id=d.department_id
+group by
+    d.department_name
+
+
+
+/*
+6. Zaktualizuj powyższe zapytanie w taki sposób, by otrzymać tylko pierwsze dwa nazwiska
+*/
+select
+    t1.department_name,
+    STRING_AGG(t1.last_name, ',') lista
+    from (
+        SELECT
+            d.department_name,
+            last_name,
+            rank() over (partition by d.department_name order by e.last_name) rnk
+        FROM
+            employees e join departments d on e.department_id=d.department_id ) t1
+where
+    t1.rnk < 3
+group by
+    t1.department_name
+
+
