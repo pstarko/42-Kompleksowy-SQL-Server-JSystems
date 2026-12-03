@@ -90,3 +90,19 @@ CLOSE klienci_cursor
 DEALLOCATE klienci_cursor	
 
 end
+
+
+/*
+5. Napisz program do obliczania kolejnych liczb całkowitych. Np. po podaniu liczby 5 otrzymasz
+15(czyli 1+2+3+4+5)
+*/
+
+declare @liczba int = 6, @wynik int = 0, @x int = 1
+begin
+	while @liczba >= @x
+		begin
+			set @wynik = @wynik + @x		
+			set @x = @x + 1
+		end
+	print @wynik
+end
