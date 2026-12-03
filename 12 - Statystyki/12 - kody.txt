@@ -1,0 +1,155 @@
+--Statystyki
+
+select * from AllData
+
+
+CREATE CLUSTERED INDEX IDX_CL_AllData_ID ON AllData (ID)
+GO
+
+CREATE NONCLUSTERED INDEX IDX_NCL_AllData_Country ON AllData (Country)
+GO
+
+
+SELECT * FROM sys.stats 
+WHERE object_id = object_id('AllData')
+ORDER BY name
+
+DBCC SHOW_STATISTICS ('AllData', IDX_NCL_AllData_Country)
+
+DBCC SHOW_STATISTICS ('AllData', City)
+
+SELECT * FROM AllData WHERE City = 'London'
+
+SELECT * FROM sys.stats WHERE object_id = object_id('AllData')
+
+SELECT distinct city FROM AllData
+order by 1
+
+--[_WA_Sys_0000000E_43F60EC8]
+--WA_Sys - automat
+--0000000E - kolumna
+--43F60EC8 - tabelka
+
+SELECT 
+	column_id, CONVERT(VARBINARY(8), column_id) AS hex_column_id, 
+	object_id, CONVERT(VARBINARY(8), object_id) AS hex_object_id, 
+*
+FROM sys.columns 
+WHERE object_id = OBJECT_ID('AllData') 
+	AND name = 'City'
+
+sp_spaceused 'AllData'
+
+SELECT * FROM sys.stats WHERE object_id = object_id('Person.Person')
+
+
+DBCC SHOW_STATISTICS ('Person.Person', stat_Person_Firstname)
+
+CREATE STATISTICS stat_Person_Firstname
+ON Person.Person (Firstname)  
+WITH FULLSCAN
+
+--Aktualizacja statystyk
+
+CREATE CLUSTERED INDEX IDX_CL_AllData_ID ON AllData (ID)
+GO
+
+CREATE NONCLUSTERED INDEX IDX_NCL_AllData_City ON AllData (City)
+GO
+
+
+--kolumna modification_counter - liczba modyfikacji wiersza od ostatniej aktualizacji statystyk
+SELECT sp.stats_id, 
+       name,  
+       last_updated, 
+       rows, 
+       rows_sampled, 
+       steps,
+       modification_counter
+FROM sys.stats AS stat
+CROSS APPLY sys.dm_db_stats_properties(stat.object_id, stat.stats_id) AS sp
+WHERE stat.object_id = OBJECT_ID('AllData')
+
+
+ALTER INDEX IDX_NCL_AllData_City ON AllData REBUILD 
+GO
+
+select count(*) from alldata
+
+--37548
+
+CREATE CLUSTERED INDEX IDX_CL_AllData_ID ON AllData (ID)
+GO
+
+-- statystyki indeksu
+CREATE INDEX IDX_CL_AllData_City ON AllData (City)
+GO
+
+-- statystyki automatyczne
+SELECT * FROM AllData WHERE LastName = 'Ford'
+
+-- statystyki kolumny
+CREATE STATISTICS stat_AllData_Firstname
+ON AllData (Firstname)  
+
+
+SELECT sp.stats_id, 
+       name,  
+       last_updated, 
+       rows, 
+       rows_sampled, 
+       steps, 
+       unfiltered_rows, 
+       modification_counter
+FROM sys.stats AS stat
+CROSS APPLY sys.dm_db_stats_properties(stat.object_id, stat.stats_id) AS sp
+WHERE stat.object_id = OBJECT_ID('AllData')
+
+--37548
+select 500 + (0.2 * 37548), sqrt(1000 * 37548)
+
+--Automatyczna aktualizacja -> 6127
+
+UPDATE TOP (7000) AllData
+SET City = CONCAT(City, '_1'), FirstName = CONCAT(FirstName, '_1'), LastName = CONCAT(LastName, '_1')
+
+
+
+SELECT sp.stats_id, 
+       name,  
+       last_updated, 
+       rows, 
+       rows_sampled, 
+       steps, 
+       unfiltered_rows, 
+       modification_counter
+FROM sys.stats AS stat
+CROSS APPLY sys.dm_db_stats_properties(stat.object_id, stat.stats_id) AS sp
+WHERE stat.object_id = OBJECT_ID('AllData')
+
+SELECT * FROM AllData WHERE FirstName = ''
+SELECT * FROM AllData WHERE LastName = ''
+
+/*
+	Ręczna aktualizacja statystyk
+*/
+
+-- aktualizacja wszystkich statystyk w tabeli AllData (próbka wierszy)
+UPDATE STATISTICS AllData
+
+
+-- aktualizacja statystyk kolumn (niezwiązane z indeksami)
+UPDATE STATISTICS AllData WITH COLUMNS
+
+
+-- aktualizacja statystyk indeksów
+UPDATE STATISTICS AllData WITH INDEX
+
+-- aktualizacja wybranych statystyk 
+UPDATE STATISTICS AllData [stat_AllData_Firstname]
+
+UPDATE STATISTICS AllData [stat_AllData_Firstname] WITH FULLSCAN
+
+-- aktualizuje statystyki, dla tabel w których zmienił się choć jeden wiersz
+EXEC sp_updatestats 
+
