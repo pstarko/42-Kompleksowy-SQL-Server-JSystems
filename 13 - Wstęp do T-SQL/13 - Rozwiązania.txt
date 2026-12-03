@@ -1,0 +1,32 @@
+/*
+
+1. Użytkownik podaje dwie liczby X i Y. Następnie pokazujesz mu liczby całkowite od X do Y.
+
+2. Stwórz pętlę pokazującą informację: Liczba 50, Liczba 49…., Liczba 1. Pętla rozpoczyna się od
+50 a kończy na 1. Pomiń liczby parzyste pomiędzy 20 a 30.
+
+*/
+
+--1
+declare @x int = 0, @y int = 33
+begin
+	while @x <= @y
+		begin
+			print @x
+			set @x = @x + 1
+		end
+end
+go
+--
+declare @x int = 50, @y int = 1
+begin
+	while @x >= @y
+		begin
+			if @x between 20 and 30 and @x % 2 = 1
+				print Concat('Liczba ', @x)
+			else if @x not between 20 and 30
+				print Concat('Liczba ', @x)
+			
+			set @x = @x - 1
+		end
+end
