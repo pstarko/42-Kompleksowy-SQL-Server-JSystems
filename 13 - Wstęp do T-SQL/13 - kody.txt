@@ -1,0 +1,130 @@
+declare @x int
+begin
+	set @x = 10
+	print @x
+end
+go
+
+declare @x int = 4
+begin
+	print @x
+end
+go
+
+
+begin
+	select * from employees
+end
+
+declare @i int = 0
+WHILE @i <=20
+	begin	
+		print @i
+		set @i = @i + 1
+	end
+go
+
+
+declare @i int = 0
+WHILE @i <=20
+	begin	
+		print CONCAT('Wartosc = ',@i)
+		set @i = @i + 1
+	end
+
+create table #numery(id int)
+go
+
+declare @i int = 0
+WHILE @i <=20
+	begin	
+		insert into #numery values (@i)
+		set @i = @i + 1
+	end
+
+select * from #numery
+drop table #numery
+
+declare @x int = -10
+begin
+	if @x > 0 
+		begin
+			print @x
+			print 'x jest spoko'
+		end
+	else
+		print 'nie jest wieksze od 0'
+end
+
+go
+
+declare @x int = -10
+begin
+	if @x > 0 
+		print 'wieksze od zera'
+	else if @x > -5
+		print 'wieksze od minus 5'
+	else
+		print 'inne'
+end
+go
+
+
+
+declare @x int = 10
+begin
+while (1=1)
+	begin
+		if @x < 0 
+			begin
+				print 'warunek spelniony'
+				break
+			end
+		else
+			GOTO WarunekNieSpelniony
+
+		if @x <5 
+			print 'warunek spelniony'
+		else
+			GOTO WarunekNieSpelniony
+
+	end
+WarunekNieSpelniony:
+print 'warunek nie spelniony'
+end
+go
+
+
+
+--kursor
+DECLARE @EmployeeID INT, @FirstName NVARCHAR(50), @LastName NVARCHAR(50)
+
+-- Deklaracja kursora
+DECLARE employee_cursor CURSOR FOR
+SELECT employee_id, first_name, last_name
+FROM EMPLOYEES
+
+
+-- Otwarcie kursora
+OPEN employee_cursor
+
+-- Pobranie pierwszego rekordu
+FETCH NEXT FROM employee_cursor INTO @EmployeeID, @FirstName, @LastName
+
+-- Iteracja po rekordach
+WHILE @@FETCH_STATUS = 0
+BEGIN
+    PRINT 'ID: ' + CAST(@EmployeeID AS NVARCHAR(10)) + ', Imię: ' + @FirstName + ', Nazwisko: ' + @LastName
+
+    -- Pobranie kolejnego rekordu
+    FETCH NEXT FROM employee_cursor INTO @EmployeeID, @FirstName, @LastName
+END
+
+-- Zamknięcie i usunięcie kursora
+CLOSE employee_cursor
+DEALLOCATE employee_cursor
+
+
+
+
+
