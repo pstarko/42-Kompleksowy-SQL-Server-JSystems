@@ -106,3 +106,38 @@ begin
 		end
 	print @wynik
 end
+
+
+
+/*
+6. Napisz program, który zwróci Ci liczbę liter i cyfr w podanych ciągu znaków i cyfr. Znajdź
+wcześniej odpowiednią funkcję, która Ci to umożliwi
+*/
+
+DECLARE @znak NCHAR(1) = 'h';
+
+SELECT CASE WHEN @znak LIKE '[0-9]' THEN 1 ELSE 0 END AS CzyCyfra;
+
+
+select ISNUMERIC('x')
+
+
+declare @ciagZnakow varchar(50) = 'Agent0072d',
+		@liczbaLiter int = 0,
+		@LiczbaCyfr int = 0,
+		@indeks int = 1
+begin
+	while @indeks <= len(@ciagZnakow)
+		begin
+			--print substring(@ciagZnakow, @indeks, 1)
+
+			if isnumeric(substring(@ciagZnakow, @indeks, 1)) = 0
+				set @liczbaLiter = @liczbaLiter + 1
+			else
+				set @LiczbaCyfr = @LiczbaCyfr + 1
+
+		set @indeks = @indeks + 1
+		end
+	print concat('Liczba Liter: ', @liczbaLiter)
+	print concat('Liczba Cyfr: ', @LiczbaCyfr)
+end
