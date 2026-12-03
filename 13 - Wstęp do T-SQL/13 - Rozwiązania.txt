@@ -30,3 +30,63 @@ begin
 			set @x = @x - 1
 		end
 end
+
+
+DROP TABLE IF EXISTS Klienci;
+
+CREATE TABLE Klienci (
+ Id INT PRIMARY KEY,
+ Imie NVARCHAR(50),
+ Nazwisko NVARCHAR(50),
+ Saldo DECIMAL(10, 2),
+ Status NVARCHAR(20)
+);
+
+INSERT INTO Klienci (Id, Imie, Nazwisko, Saldo, Status)
+VALUES
+(1, 'Anna', 'Kowalska', 15000.00, NULL),
+(2, 'Jan', 'Nowak', 5000.00, NULL),
+(3, 'Ewa', 'Zielińska', 900.00, NULL),
+(4, 'Tomasz', 'Wiśniewski', 10500.00, NULL),
+(5, 'Katarzyna', 'Wójcik', 0.00, NULL);
+
+select * from Klienci
+/*
+Napisz skrypt, który:
+• Dla każdego klienta zaktualizuje kolumnę Status w zależności od wartości Saldo:
+	o VIP jeśli Saldo > 10000
+	o Standard jeśli Saldo BETWEEN 1000 AND 10000
+	o Zagrożony jeśli Saldo < 1000
+	o Zmień dane w tabeli i wypisz je w konsoli poleceniem print
+Użyj: CASE, UPDATE oraz jeśli to konieczne - CURSOR
+*/
+
+declare @output nvarchar(max), @nazwisko varchar(50), @saldo numeric, @status varchar(50)
+declare klienci_cursor cursor for select nazwisko, saldo, status from Klienci
+begin
+	update Klienci set status = case
+								when saldo > 10000 then 'VIP'
+								when saldo between 1000 and 10000 then 'Standard'
+								when saldo <1000 then 'Zagrożony'
+								end
+
+-- Otwarcie kursora
+OPEN klienci_cursor
+
+-- Pobranie pierwszego rekordu
+FETCH NEXT FROM klienci_cursor INTO @nazwisko, @saldo, @status
+
+-- Iteracja po rekordach
+WHILE @@FETCH_STATUS = 0
+BEGIN
+    PRINT 'Nazwisko: ' + @nazwisko + ', Saldo: ' + cast(@saldo as varchar) + ', Status: ' + @status
+
+    -- Pobranie kolejnego rekordu
+    FETCH NEXT FROM klienci_cursor INTO @nazwisko, @saldo, @status
+END
+
+-- Zamknięcie i usunięcie kursora
+CLOSE klienci_cursor
+DEALLOCATE klienci_cursor	
+
+end
