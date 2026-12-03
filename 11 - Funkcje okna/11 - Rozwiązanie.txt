@@ -45,3 +45,18 @@ select
 				e.salary,
 				sum(e.salary) over (partition by j.job_title) suma_jobs
 				from employees e join jobs j on e.job_id = j.job_id ) t1
+
+
+
+/*
+4. Pokaż first_name, last_name, hire_date oraz nazwisko zatrudnionego wcześniej pracownika
+biorąc pod uwagę datę zatrudnienia
+*/
+
+
+select
+	first_name,
+	last_name,
+	hire_date,
+	lag(concat(first_name,' ', last_name)) over (order by hire_date) poprzednik
+	from employees e 
