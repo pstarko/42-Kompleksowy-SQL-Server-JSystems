@@ -141,3 +141,24 @@ begin
 	print concat('Liczba Liter: ', @liczbaLiter)
 	print concat('Liczba Cyfr: ', @LiczbaCyfr)
 end
+
+
+declare @ciagZnakow varchar(50) = 'Agent0072d',
+		@liczbaLiter int = 0,
+		@LiczbaCyfr int = 0,
+		@indeks int = 1
+begin
+	while @indeks <= len(@ciagZnakow)
+		begin
+			--print substring(@ciagZnakow, @indeks, 1)
+
+			if substring(@ciagZnakow, @indeks, 1) LIKE '[0-9]'
+				set @LiczbaCyfr = @LiczbaCyfr + 1
+			else				
+				set @liczbaLiter = @liczbaLiter + 1
+
+		set @indeks = @indeks + 1
+		end
+	print concat('Liczba Liter: ', @liczbaLiter)
+	print concat('Liczba Cyfr: ', @LiczbaCyfr)
+end
