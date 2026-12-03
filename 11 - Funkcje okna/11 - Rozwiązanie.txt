@@ -96,4 +96,74 @@ where
 group by
     t1.department_name
 
+/*
+7. Pokaż najlepiej zarabiającego pracownika w każdym kraju. Pokaż też kraje, które nie
+zatrudniają pracowników (25 wierszy)
+*/
 
+
+SELECT
+	distinct c.country_name,
+	FIRST_VALUE(concat(first_name, ' ', last_name, ' ', salary)) over
+							(partition by c.country_name order by salary desc) the_best
+	from employees e join departments d on e.department_id=d.department_id
+					 join locations l on d.location_id=l.location_id
+					 right join countries c on c.country_id=l.country_id
+order by
+	the_best desc
+
+
+---
+with ranking as (
+    select
+        c.country_id,
+        concat(e.first_name, ' ', e.last_name, e.salary) as the_best,
+        e.salary,
+        rank() over (partition by c.country_id order by e.salary desc) as rnk
+    from employees e
+    join departments d on e.department_id = d.department_id
+    join locations l on d.location_id = l.location_id
+    right join countries c on l.country_id = c.country_id
+)
+select
+    c.country_name,
+    isnull(r.the_best, '') as the_best
+from countries c join ranking r on c.country_id = r.country_id 
+where r.rnk = 1
+order by r.salary desc
+
+
+/*
+8. Przeanalizuj zarobki w osobnych raportach
+a. Wzrost wynagrodzeń w kolejnych kwartałach(25 wierszy
+
+b. Które kwartały bez względu na rok generowały większe zatrudnienie, utwórz ranking
+i pokaż również jaka jest różnica zatrudnień pomiędzy kwartałami 1 i 2, 2 i 3, 3 i 4
+*/
+
+
+--8a
+select 
+    year(hire_date) rok,
+    DATEPART(QUARTER, hire_date) kwartal,
+    sum(sum(salary)) OVER (order by year(hire_date), DATEPART(QUARTER, hire_date)) wzrost
+    from employees e
+group by
+    year(hire_date),
+    DATEPART(QUARTER, hire_date)
+	
+--8b
+select
+    t1.kwartal,
+    t1.ilosc,
+    t1.poprzednik,
+    t1.poprzednik - t1.ilosc roznica,
+    rank() over (order by t1.ilosc desc) ranking
+    from (
+        select
+            DATEPART(QUARTER, hire_date) kwartal,
+            count(*) ilosc,
+            lag(count(*)) over (order by DATEPART(QUARTER, hire_date)) poprzednik
+            from employees e
+        group by
+            DATEPART(QUARTER, hire_date)) t1;
