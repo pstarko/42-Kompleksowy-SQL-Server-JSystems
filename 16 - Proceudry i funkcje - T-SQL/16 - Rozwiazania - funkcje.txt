@@ -1,0 +1,22 @@
+/*
+
+1. (Tabela Employees) Użytkownik podaje stawkę(Rate). W wyniku pokazujesz ilość
+ludzi, którzy mają stawkę niższą, taką samą i wyższą od podanej. Wykorzystaj funkcję
+zwracającą tabelę.
+
+*/
+
+create or alter function zadanie_1(@stawka int)
+returns table
+as
+RETURN
+	select
+		(select count(*) from employees where salary > @stawka) wieksze,
+		(select count(*) from employees where salary = @stawka) rowne,
+		(select count(*) from employees where salary < @stawka) mniejsze
+
+
+select * from dbo.zadanie_1(10000)
+
+--Cannot find either column "dbo" or the user-defined function or aggregate "dbo.zadanie_1", or the name is ambiguous.
+
