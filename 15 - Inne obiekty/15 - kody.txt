@@ -1,0 +1,100 @@
+/*
+17.	Widoki zwykłe
+18.	Tabele tymczasowe
+19.	Linki bazodanowe
+
+*/
+
+--
+CREATE OR ALTER VIEW dbo.v_Emp_30
+AS
+SELECT
+    last_name,
+    salary
+    from emp
+where
+    department_id = 30
+WITH CHECK OPTION
+
+
+select * from v_Emp_30
+
+select * into emp from employees 
+
+select * from emp
+
+insert into v_Emp_30 values ('xxx',5000)
+
+
+
+/*
+Lokalna	            #Nazwa	    tylko sesja, która ją utworzyła (oraz procedury przez nią wywołane)	po zakończeniu sesji lub procedury, w której powstała
+Globalna	        ##Nazwa	    wszystkie sesje	gdy zakończy się sesja twórcy i nikt już z niej nie korzysta
+Zmienna tabelowa	@Nazwa	    tylko bieżąca partia/procedura	po zakończeniu partii/procedury
+*/
+
+
+CREATE TABLE #Wyniki (
+    Nazwisko nvarchar(100),
+    Pensja decimal(10, 2)
+);
+
+INSERT INTO #Wyniki (Nazwisko, Pensja)
+SELECT
+    last_name,
+    salary
+    from emp
+where
+    department_id = 30
+
+SELECT * FROM #Wyniki;
+
+DROP TABLE #Wyniki;
+
+--globalna
+CREATE TABLE ##Wspolna (
+    Id int,
+    Opis nvarchar(50)
+);
+
+INSERT INTO ##Wspolna VALUES (1, N'Widoczna dla innych sesji');
+
+select * from ##Wspolna
+
+--zmienna
+DECLARE @Lista TABLE (
+    Nazwisko nvarchar(100),
+    placa numeric
+);
+
+INSERT INTO @Lista
+SELECT
+    last_name,
+    salary
+    from emp
+where
+    department_id = 30
+
+SELECT * FROM @Lista;
+
+--linki bazodanowe
+EXEC sp_addlinkedserver
+    @server     = N'SERWER_ZDALNY',
+    @srvproduct = N'',
+    @provider   = N'MSOLEDBSQL',
+    @datasrc    = N'serwer2.firma.local';
+
+-- logowanie SQL na serwerze zdalnym
+EXEC sp_addlinkedsrvlogin
+    @rmtsrvname  = N'SERWER_ZDALNY',
+    @useself     = N'False',
+    @locallogin  = NULL,
+    @rmtuser     = N'uzytkownik_zdalny',
+    @rmtpassword = N'Haslo_Przykladowe123!';
+
+
+EXEC sp_testlinkedserver N'SERWER_ZDALNY';
+
+SELECT PracownikID, Nazwisko
+FROM SERWER_ZDALNY.KadryDB.dbo.Pracownicy
+WHERE Aktywny = 1;
