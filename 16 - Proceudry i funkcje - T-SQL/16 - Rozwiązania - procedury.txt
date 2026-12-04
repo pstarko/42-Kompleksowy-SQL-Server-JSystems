@@ -47,3 +47,40 @@ exec zmiana 1
 select * from AllData
 
 select * from AllData_log
+
+
+
+/*
+
+4. Stwórz grę, w której argumentami procedury będą dwa znaki. W wyniku otrzymasz
+informację na jaką literę jest więcej nazwisk w tabeli AllData. Np. odpalasz prockę:
+gra 'a','c' w wyniku otrzymujesz 855:1248 -> Zwyciężył 'c'
+
+*/
+
+CREATE OR ALTER PROCEDURE gra @a char(1), @b char(1)
+AS
+BEGIN
+
+    DECLARE @ca int, @cb int;
+
+    SELECT @ca = COUNT(*)
+    FROM AllData
+    WHERE lastname LIKE @a + '%';
+
+    SELECT @cb = COUNT(*)
+    FROM AllData
+    WHERE lastname LIKE @b + '%';
+
+    SELECT CONCAT(
+                        @ca, ':', @cb, ' -> ',
+                        CASE
+                            WHEN @ca > @cb THEN CONCAT('Zwyciężył ''', @a, '''')
+                            WHEN @cb > @ca THEN CONCAT('Zwyciężył ''', @b, '''')
+                            ELSE 'Remis'
+                        END
+                    ) AS Wynik;
+END;
+GO
+
+EXEC dbo.gra 'b', 'c';
