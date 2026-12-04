@@ -1,0 +1,170 @@
+create function fun1()
+returns int 
+as
+begin
+	return 10
+end
+
+
+select
+	dbo.fun1(),
+	salary + dbo.fun1()
+	from employees
+
+
+create or alter function fun2(@x int)
+returns int 
+as
+begin
+	--set @x = 40 --w funkcjach można zmieniać wartość argumentu
+	return @x+9
+end
+
+
+select
+	dbo.fun2(99),
+	dbo.fun2(salary)
+	from employees
+
+go
+
+create function fun3a(@x int, @y varchar(50))
+returns varchar(60) as
+begin
+	return concat(@x, @y)
+end
+go
+
+select 
+	dbo.fun3a(100, 'super tekst') 
+go
+
+
+create function fun4(@x int)
+returns varchar(10) 
+as
+begin
+declare @wynik varchar(10)
+	
+	if @x > 10
+		set @wynik = 'OK'
+	else
+		set @wynik = 'NIE'
+
+	return @wynik
+end
+go
+
+select dbo.fun4(9)
+go
+
+create function fun7(@x int)
+returns varchar(10) as
+begin
+declare @wynik varchar(10)	
+	select 
+		@wynik = count(*) 
+		from employees
+		where department_id = @x
+	return @wynik
+end
+go
+
+select dbo.fun7(30)
+go
+
+--Funkcje tabelaryczne (inline table-valued functions)
+create function fun3(@var_deptid int)
+RETURNS TABLE
+as
+RETURN
+	select
+		department_name
+		from
+			departments
+		where department_id = @var_deptid
+
+go 
+
+select * from dbo.fun3(50)
+
+--CROSS APPLY
+select
+	first_name,
+	last_name,
+	f.department_name
+	from employees e cross apply fun3(e.department_id) f --on e.department_id = f.department_id
+
+go
+
+--OUTER APPLY
+select
+	first_name,
+	last_name,
+	f.department_name
+	from employees e outer apply fun3(e.department_id) f
+where
+	e.department_id = 30
+
+go
+
+--Procedury
+create procedure start1
+as
+select * from employees
+
+exec start1
+go
+
+create or alter procedure start2 (@var_deptid int)
+as
+begin
+	declare @wynik varchar(10)
+	select @wynik = count(*) from employees
+	where department_id = @var_deptid
+	
+	print @wynik
+end
+
+exec start2 60
+exec start2 @var_deptid = 50
+go
+
+create or alter procedure insert_to_numery @ilosc int
+as
+declare @i int = 1
+begin
+	--drop table numery
+	create table numery (id int)
+	while (@i <= @ilosc)
+		begin
+			insert into numery values (@i)
+			set @i = @i + 1
+		end
+	select * from numery
+end
+
+exec insert_to_numery 100
+
+select * from numery
+
+---- Dynamic SQL
+DECLARE @SQL nvarchar(1000)
+ 
+declare @Pid varchar(50)
+set @pid = '6'
+ 
+SET @SQL = 'SELECT * FROM Employees where department_id = '+ @Pid + ' or 1=1'
+print @sql 
+EXEC (@SQL)  
+
+
+
+
+
+
+
+
+
+
+
