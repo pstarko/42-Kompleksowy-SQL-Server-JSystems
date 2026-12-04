@@ -1,0 +1,49 @@
+/*
+
+1. Stwórz procedurę, która pozwoli zmienić status w kolumnie EmailPromotion
+wybranego przez id pracownika. Status nie może być zamieniony na niższy. Dany
+pracownik może mieć zmieniony status tylko raz przez procedurę. Znajdź
+rozwiązanie, które Ci to umożliwi
+
+*/
+
+select * from AllData
+
+--1. Tworzę tabelę logów gdzie zapisuje ID zmienionego typa
+--2. Procedura która sprawdza czy email zmieniam na niższy
+
+create table AllData_log (id int)
+
+create or alter procedure zmiana (@var_id int)
+as
+begin
+	declare @var_email int
+
+	select @var_email = emailpromotion from AllData
+	where id = @var_id
+
+	--print @var_email
+
+	if @var_email = 2
+		begin
+			print 'Nie mogę zmienić EmailPromotion bo jest wartość 2'
+		end
+	else
+		begin
+			if (select count(*) from alldata_log where id = @var_id) = 0
+				begin
+					update AllData set EmailPromotion = EmailPromotion + 1 where id = @var_id
+					insert into AllData_log values (@var_id)
+					print 'Zmieniłem emailPromotion'
+				end
+			else
+				print 'Typ już miał zmianę!'
+		end
+end
+
+
+exec zmiana 1
+
+select * from AllData
+
+select * from AllData_log

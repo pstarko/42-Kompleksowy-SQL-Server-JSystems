@@ -20,3 +20,30 @@ select * from dbo.zadanie_1(10000)
 
 --Cannot find either column "dbo" or the user-defined function or aggregate "dbo.zadanie_1", or the name is ambiguous.
 
+
+/*
+
+3. (Tabela Employees) Napisz funkcję, która zwróci informację czy dany
+pracownik(podajemy jego id) był zatrudniony w parzystym miesiącu. Jeśli tak, to
+pokaż jest datę zatrudnienia
+
+*/
+
+create or alter function zadanie_2(@id int)
+returns date
+as 
+begin
+	declare @var_date date
+	set @var_date = (select hire_date from employees where employee_id = @id)
+
+	if month(@var_date) % 2 = 0
+		return @var_date
+	else
+		set @var_date = null
+
+	return @var_date
+end
+
+select dbo.zadanie_2(101)
+
+select * from employees
